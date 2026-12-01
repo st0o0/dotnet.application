@@ -26,6 +26,40 @@ If Slopwatch flags something, fix the underlying issue. Do not update the baseli
 
 ArchUnitNET enforces project reference direction and domain isolation. See `ProjectName.Architecture.Tests`.
 
+## Plugin Skills — application-specific
+
+These skills are most relevant for service/API/Akka.NET projects:
+
+### ASP.NET Core & Blazor
+
+- Minimal API endpoints → `dotnet-aspnetcore:dotnet-webapi`
+- Blazor components → `dotnet-blazor:author-component`, `dotnet-blazor:coordinate-components`
+- Blazor auth → `dotnet-blazor:configure-auth`
+- JS interop → `dotnet-blazor:use-js-interop`
+- Prerendering → `dotnet-blazor:support-prerendering`
+- Data-driven scaffolding → `dotnet-data:create-datadriven-aspnetcore`
+- EF Core query optimization → `dotnet-data:optimizing-ef-core-queries`
+
+### Akka.NET
+
+- Best practices → `dotnet-skills:akka-best-practices`
+- Hosting & actor patterns → `dotnet-skills:akka-hosting-actor-patterns`
+- Aspire integration → `dotnet-skills:akka-aspire-configuration`
+- Management & discovery → `dotnet-skills:akka-management`
+- Testing actors → `dotnet-skills:akka-testing-patterns`
+- Architecture agent → `dotnet-skills:akka-net-specialist`
+
+### Aspire
+
+- AppHost config → `dotnet-skills:aspire-configuration`
+- Service defaults → `dotnet-skills:aspire-service-defaults`
+- Integration testing → `dotnet-skills:aspire-integration-testing`
+- Email testing → `dotnet-skills:aspire-mailpit-integration`
+
+### Container Publishing
+
+- SDK container builds → `dotnet-skills:sdk-container-publishing`
+
 ## Project conventions
 
 - Central Package Management — versions in `Directory.Packages.props`, never inline
