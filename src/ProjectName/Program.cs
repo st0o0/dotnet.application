@@ -1,7 +1,14 @@
+using ProjectName.Configuration;
+using Terp.Hosting;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Setups()
+    .Add<CoreSetup>()
+    .Add<AkkaSetup>();
 
 var app = builder.Build();
 
-app.MapGet("/", () => "ProjectName is running");
+app.Setups().Add<EndpointSetup>();
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);
