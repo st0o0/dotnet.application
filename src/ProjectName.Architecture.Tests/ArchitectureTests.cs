@@ -6,20 +6,20 @@ namespace ProjectName.Architecture.Tests;
 
 public sealed class ArchitectureTests
 {
-    private static readonly Arch Architecture = new ArchLoader()
+    private static readonly Arch _architecture = new ArchLoader()
         .LoadAssemblies(
-            typeof(Program).Assembly,
-            typeof(Core.Class1).Assembly,
-            typeof(Messages.Class1).Assembly)
+            typeof(AssemblyMarker).Assembly,
+            typeof(Core.AssemblyMarker).Assembly,
+            typeof(Messages.AssemblyMarker).Assembly)
         .Build();
 
     [Fact]
     public void Messages_Should_Not_Reference_Core()
     {
-        var messagesTypes = Types().That().ResideInAssembly(typeof(Messages.Class1).Assembly);
-        var coreTypes = Types().That().ResideInAssembly(typeof(Core.Class1).Assembly);
+        var messagesTypes = Types().That().ResideInAssembly(typeof(Messages.AssemblyMarker).Assembly);
+        var coreTypes = Types().That().ResideInAssembly(typeof(Core.AssemblyMarker).Assembly);
 
         var rule = messagesTypes.Should().NotDependOnAny(coreTypes);
-        rule.Check(Architecture);
+        rule.Check(_architecture);
     }
 }
